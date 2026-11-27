@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Saved plans — SpongeKTM</title>
+  <meta name="description" content="Review saved roof comparisons, change the shared storm, export CSV or a portable plan, and print.">
+  <meta name="color-scheme" content="light">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23F2EDE1'/%3E%3Cpath d='M16 5c5 7 8 10 8 14a8 8 0 0 1-16 0c0-4 3-7 8-14z' fill='%23A8452A'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="../styles.css">
+  <script type="module" src="../src/plans.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#saved-plans">Skip to saved plans</a>
+
+  <header class="site-header">
+    <div class="site-header__inner">
+      <a class="brand" href="../" aria-label="SpongeKTM home">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 36 36" focusable="false">
+            <path class="mark-roof" d="M4 17 18 5l14 12" />
+            <path class="mark-wall" d="M8 16v13h20V16" />
+            <path class="mark-drop" d="M23 20c2.8 4.2 4 5.7 4 8a4 4 0 0 1-8 0c0-2.3 1.2-3.8 4-8z" />
+            <path class="mark-level" d="M8 29h20" />
+          </svg>
+        </span>
+        <span class="wordmark">SpongeKTM</span>
+      </a>
+      <nav class="site-nav" aria-label="Primary">
+        <a href="../">Home</a>
+        <a href="../planner/">Planner</a>
+        <a href="../plans/" aria-current="page">Saved plans <span class="nav-count" id="navSavedCount" hidden></span></a>
+      </nav>
+    </div>
+  </header>
+
+  <section class="lead lead-compact" aria-labelledby="plans-title">
+    <p class="kicker">Saved plans</p>
+    <h1 id="plans-title">Compare the roofs you kept.</h1>
+    <p class="lead__dek">One shared storm recalculates every saved roof. Edit a row back in the planner, export CSV for a report, or keep a portable plan file.</p>
+  </section>
+
+  <main class="plans-workspace" id="saved-plans">
+    <section class="saved-card plans-card" aria-labelledby="savedHeading">
+      <div class="section-head saved-head">
+        <div>
+          <p class="section-label">Your comparison</p>
+          <h2 id="savedHeading">Saved roof comparisons</h2>
+          <p class="subhead" id="plansCaption">No roofs saved yet.</p>
+        </div>
+        <div class="export-actions">
+          <button type="button" class="button button-secondary" id="plansExportCsv">Export CSV</button>
+          <button type="button" class="button button-quiet" id="plansPrint">Print comparison</button>
+        </div>
+      </div>
+
+      <div class="print-only" id="plansPrintHeader">
+        <h1>SpongeKTM saved plans</h1>
+        <p id="plansPrintMeta"></p>
+        <p>Rainfall is one event depth. Retained and overflow litres are modelled roof runoff, not street flood depth. The runoff coefficient covers collection losses; storage is instantly available; no use, infiltration or drain routing is modelled. Each roof keeps its own tank. Areas are footprint estimates unless labelled manual.</p>
+      </div>
+
+      <div class="plans-storm">
+        <div class="field">
+          <label for="plansRainfall">Shared storm rainfall</label>
+          <div class="input-row">
+            <input type="number" id="plansRainfall" inputmode="decimal" min="0" step="1" value="30" aria-describedby="plansRainfallHelp plansRainfallError">
+            <span class="unit">mm</span>
+          </div>
+          <p class="help" id="plansRainfallHelp">Depth for one event; applies to every saved roof.</p>
+          <p class="field-error" id="plansRainfallError" hidden></p>
+        </div>
+      </div>
+
+      <div class="table-wrap">
+        <table class="comparison-table" id="plansTable">
+          <caption class="visually-hidden">Saved roofs with shared rainfall, per-roof tank inputs and Scenario A and B results</caption>
+          <thead>
+            <tr>
+              <th scope="col">Roof</th>
+              <th scope="col">Runoff<br>coeff.</th>
+              <th scope="col">Stored<br><span class="unit">L</span></th>
+              <th scope="col">Tank A / B<br><span class="unit">L</span></th>
+              <th scope="col">Runoff<br><span class="unit">L</span></th>
+              <th scope="col">Retained A / B<br><span class="unit">L</span></th>
+              <th scope="col">Overflow A / B<br><span class="unit">L</span></th>
+              <th scope="col"><span class="visually-hidden">Row actions</span></th>
+            </tr>
+          </thead>
+          <tbody id="plansBody"></tbody>
+          <tfoot id="plansFoot"></tfoot>
+        </table>
+        <p class="empty-note" id="plansEmpty">No saved plans yet. <a href="../planner/">Open the planner</a>, choose a roof and add it to the comparison.</p>
+      </div>
+
+      <div class="saved-notes">
+        <p class="card-note" id="plansTotals">Totals add one independent tank per roof; no roof is counted twice.</p>
+        <p class="card-note" id="plansDataNote">Data: © OpenStreetMap contributors, ODbL 1.0 · snapshot 24 Nov 2026 · areas are footprint estimates.</p>
+      </div>
+    </section>
+
+    <section class="plans-toolbar" aria-labelledby="manageHeading">
+      <div class="section-head">
+        <div>
+          <p class="section-label">Keep or move it</p>
+          <h2 id="manageHeading">Storage and files</h2>
+        </div>
+      </div>
+      <p class="subhead">Work is kept in this tab. Saving on this device keeps it after the tab closes; the plan file moves it to another browser or origin.</p>
+      <div class="plans-actions">
+        <button type="button" class="button button-secondary" id="plansExportJson">Export plan file</button>
+        <label class="button button-secondary file-button" for="plansImportInput">Import plan file</label>
+        <input class="visually-hidden" type="file" id="plansImportInput" accept="application/json,.json">
+        <button type="button" class="button button-quiet" id="plansClear">Clear saved plans</button>
+      </div>
+      <label class="storage-toggle">
+        <input type="checkbox" id="plansPersist">
+        <span>Also keep this plan on this device</span>
+      </label>
+      <p class="status" id="plansStatus" role="status" aria-live="polite"></p>
+      <p class="card-note">Clearing removes only SpongeKTM’s own data for this site. Exported files and CSV downloads are unaffected. <a href="https://github.com/SuhanVerse/spongektm/blob/main/docs/privacy.md">Privacy</a>.</p>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="site-footer__inner">
+      <p class="footer-brand">SpongeKTM</p>
+      <p>Estimates for one storm event, not a forecast or engineering design. <a href="https://github.com/SuhanVerse/spongektm/blob/main/docs/">Documentation</a>.</p>
+      <p class="footer-note">© OpenStreetMap contributors · ODbL 1.0</p>
+    </div>
+  </footer>
+</body>
+</html>

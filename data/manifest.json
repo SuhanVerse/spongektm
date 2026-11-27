@@ -1,0 +1,30 @@
+{
+  "retrieved_utc": "2026-11-24T17:03:55.445076+00:00",
+  "source_url": "https://api.openstreetmap.org/api/0.6/map?bbox=85.3327,27.7052,85.3348,27.7071",
+  "bbox_west_south_east_north": [
+    85.3327,
+    27.7052,
+    85.3348,
+    27.7071
+  ],
+  "license": "ODbL 1.0",
+  "attribution": "\u00a9 OpenStreetMap contributors",
+  "copyright_url": "https://www.openstreetmap.org/copyright",
+  "raw_response_sha256": "12479a38c13731c7eeb33dfef60ba6763223263bbd54a3f053e31c35fdf9aef1",
+  "files": {
+    "maitidevi-buildings.geojson": {
+      "sha256": "16011a91c3eb4f31b5d5b42e1afa23dc62d21f7ee8c59cc6ca1a03f4cdf2185a",
+      "features": 226
+    },
+    "maitidevi-roads.geojson": {
+      "sha256": "0249bfb0bf2d4578ccc49983516e84f0a66a9dfa14fba8eaacb3964bd1512b2a",
+      "features": 14
+    }
+  },
+  "notes": [
+    "Closed building ways wholly inside the bounding box only. Relations and multipolygons excluded.",
+    "Area is a spherical footprint estimate. Roof catchment needs confirmation for installation.",
+    "Generic roof labels identify demo geometry and do not establish building use or ownership.",
+    "Road ways can cross the extraction boundary."
+  ]
+}

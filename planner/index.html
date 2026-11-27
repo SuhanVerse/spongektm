@@ -1,0 +1,321 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Planner — SpongeKTM</title>
+  <meta name="description" content="Choose a mapped or measured roof and compare two rainwater tank scenarios under one storm.">
+  <meta name="color-scheme" content="light">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23F2EDE1'/%3E%3Cpath d='M16 5c5 7 8 10 8 14a8 8 0 0 1-16 0c0-4 3-7 8-14z' fill='%23A8452A'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="../vendor/leaflet/leaflet.css">
+  <link rel="stylesheet" href="../styles.css">
+  <script type="module" src="../src/app.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#planner">Skip to the planner</a>
+
+  <header class="site-header">
+    <div class="site-header__inner">
+      <a class="brand" href="../" aria-label="SpongeKTM home">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 36 36" focusable="false">
+            <path class="mark-roof" d="M4 17 18 5l14 12" />
+            <path class="mark-wall" d="M8 16v13h20V16" />
+            <path class="mark-drop" d="M23 20c2.8 4.2 4 5.7 4 8a4 4 0 0 1-8 0c0-2.3 1.2-3.8 4-8z" />
+            <path class="mark-level" d="M8 29h20" />
+          </svg>
+        </span>
+        <span class="wordmark">SpongeKTM</span>
+      </a>
+      <nav class="site-nav" aria-label="Primary">
+        <a href="../">Home</a>
+        <a href="../planner/" aria-current="page">Planner</a>
+        <a href="../plans/">Saved plans <span class="nav-count" id="navSavedCount" hidden></span></a>
+      </nav>
+      <p class="brand__descriptor">Maitidevi pilot · Kathmandu Valley</p>
+    </div>
+  </header>
+
+  <section class="lead" aria-labelledby="planner-title">
+    <p class="kicker">Planner</p>
+    <h1 id="planner-title">Your roof, one storm, two tanks.</h1>
+    <p class="lead__dek">Pick a mapped roof or enter a measured area, then compare how much rain two tank sizes keep. Estimates are for one event, not a forecast.</p>
+  </section>
+
+  <noscript>
+    <p class="noscript">The calculator needs JavaScript. Method and data notes remain readable below.</p>
+  </noscript>
+
+  <main class="workspace" id="planner">
+    <div class="primary-column">
+      <section class="map-card" aria-labelledby="mapHeading">
+        <div class="map-head">
+          <div>
+            <p class="section-label">Choose a roof</p>
+            <h2 id="mapHeading">Maitidevi, Kathmandu</h2>
+            <p class="subhead"><span id="coverageNote">226 mapped roofs in this pilot</span> · snapshot <span id="mapDataDate">24 Nov 2026</span> · generic labels</p>
+          </div>
+          <div class="map-tools" role="group" aria-label="Map view">
+            <div class="view-switch" role="group" aria-label="Choose map projection">
+              <button type="button" class="button button-quiet" id="angledViewButton" aria-pressed="true">Angled view</button>
+              <button type="button" class="button button-quiet" id="geoViewButton" aria-pressed="false">Map</button>
+            </div>
+            <button type="button" class="button button-quiet geo-only" id="pilotView" hidden>Pilot area</button>
+            <button type="button" class="button button-quiet geo-only" id="valleyView" hidden>Whole valley</button>
+            <button type="button" class="button button-quiet" id="mapRetry" hidden>Retry roofs</button>
+            <button type="button" class="button button-quiet map-toggle" id="mapToggle" aria-expanded="true" aria-controls="mapShell">Hide map</button>
+          </div>
+        </div>
+        <div class="map-shell" id="mapShell" data-view="angled" aria-busy="true">
+          <div class="map-view map-view-angled" id="angledView" role="region" aria-label="Illustrative angled neighbourhood map of mapped roofs in Maitidevi. Roof selection is also available in the roof list.">
+            <svg id="angledMap" class="angled-map" role="group" aria-label="Illustrative angled map. Loading local footprints."></svg>
+            <div class="angled-camera-controls" role="group" aria-label="Angled map camera">
+              <button type="button" class="angled-control" id="angledZoomOut" aria-label="Zoom out">−</button>
+              <button type="button" class="angled-control" id="angledZoomIn" aria-label="Zoom in">+</button>
+              <button type="button" class="angled-control angled-reset" id="angledReset" aria-label="Reset angled map view">Reset view</button>
+              <button type="button" class="angled-control angled-pan-toggle" id="angledPanToggle" aria-pressed="false">Pan map</button>
+            </div>
+            <div class="angled-legend" aria-label="Angled map key">
+              <span><i class="angled-key angled-key-roof" aria-hidden="true"></i>Mapped roof</span>
+              <span><i class="angled-key angled-key-selected" aria-hidden="true"></i>Selected</span>
+              <span><i class="angled-key angled-key-saved" aria-hidden="true"></i>Saved</span>
+              <span class="angled-height-note" id="angledHeightNote">Illustrative building heights</span>
+            </div>
+            <div class="angled-fallback" id="angledFallback" hidden>
+              <p>Angled view could not start. The roof list, measured area and calculator still work.</p>
+              <button type="button" class="button button-secondary" id="angledFallbackButton">Use the geographic map</button>
+            </div>
+          </div>
+          <div class="map-view map-view-geo" id="geoView" hidden>
+            <div id="map" class="map" role="region" aria-label="Geographic map of mapped roofs in the Maitidevi pilot area. Roof selection is also available in the roof list."></div>
+            <div class="map-legend geo-only" aria-label="Map shading legend">
+              <span class="legend-label">Retained share</span>
+              <span class="legend-swatch legend-low" aria-hidden="true"></span>
+              <span class="legend-swatch legend-mid" aria-hidden="true"></span>
+              <span class="legend-swatch legend-high" aria-hidden="true"></span>
+              <span class="legend-scale">Less → more</span>
+            </div>
+          </div>
+          <p class="map-status" id="mapStatus" role="status">
+            <span class="map-status-mark" id="mapStatusMark" aria-hidden="true">
+              <svg viewBox="0 0 24 24" focusable="false">
+                <path class="status-roof" d="M3 11 12 4l9 7" />
+                <path class="status-drop" d="M16 12c1.8 2.8 2.7 3.9 2.7 5.4a2.7 2.7 0 0 1-5.4 0c0-1.5.9-2.6 2.7-5.4z" />
+                <path class="status-level" d="M3 20h18" />
+              </svg>
+            </span>
+            <span id="mapStatusText">Loading mapped roofs…</span>
+          </p>
+        </div>
+        <div class="map-results">
+          <dl class="summary" aria-label="Scenario A water balance">
+            <div class="summary-item">
+              <dt>Generated</dt>
+              <dd><span id="generatedValue">—</span><span class="unit">L</span></dd>
+            </div>
+            <div class="summary-item summary-retained">
+              <dt>Retained</dt>
+              <dd><span id="retainedValue">—</span><span class="unit">L</span></dd>
+            </div>
+            <div class="summary-item summary-overflow">
+              <dt>Overflow</dt>
+              <dd><span id="overflowValue">—</span><span class="unit">L</span></dd>
+            </div>
+          </dl>
+          <p class="summary-note" id="stormLabel">One 30 mm example storm · Scenario A tank</p>
+        </div>
+        <p class="card-note">Angled heights are illustrative. Selectable footprints cover the Maitidevi pilot only; elsewhere use a measured area. Overflow is roof runoff, not street flooding.</p>
+      </section>
+
+      <section class="compare-card" aria-labelledby="compareHeading">
+        <div class="section-head">
+          <div>
+            <p class="section-label">Same roof, two tanks</p>
+            <h2 id="compareHeading">Storage comparison</h2>
+          </div>
+          <span class="chip chip-quiet" id="dirtyChip" hidden>Unsaved changes</span>
+        </div>
+        <div class="chart" id="chart" role="img" aria-label="Comparison of retained and overflow water for the two tank scenarios.">
+          <div class="chart-row">
+            <div class="chart-meta"><span class="chart-name">Scenario A</span><span class="chart-cap" id="capALabel">3,000 L tank</span></div>
+            <div class="chart-bar" id="barA"><span class="bar-retained" id="retainedBarA"></span><span class="bar-overflow" id="overflowBarA"></span></div>
+          </div>
+          <div class="chart-row">
+            <div class="chart-meta"><span class="chart-name">Scenario B</span><span class="chart-cap" id="capBLabel">6,000 L tank</span></div>
+            <div class="chart-bar" id="barB"><span class="bar-retained" id="retainedBarB"></span><span class="bar-overflow" id="overflowBarB"></span></div>
+          </div>
+        </div>
+        <div class="chart-key" aria-hidden="true">
+          <span><span class="key-swatch key-retained"></span>Retained</span>
+          <span><span class="key-swatch key-overflow"></span>Overflow</span>
+        </div>
+        <dl class="comparison-text" id="comparisonText">
+          <div><dt>Scenario A</dt><dd id="scenarioAText">Enter valid inputs.</dd></div>
+          <div><dt>Scenario B</dt><dd id="scenarioBText">Enter valid inputs.</dd></div>
+        </dl>
+      </section>
+    </div>
+
+    <aside class="panel" aria-label="Roof and storm inputs">
+      <section class="selected-card" aria-labelledby="selectedHeading">
+        <p class="section-label">Selected roof</p>
+        <div class="selected-title">
+          <h2 id="selectedHeading">Roof 146</h2>
+          <span class="chip" id="coverageChip">Mapped footprint</span>
+        </div>
+        <p class="source-line"><span id="selectedMeta">OSM way 906199099</span></p>
+        <p class="selected-facts"><strong id="selectedAreaValue">211.99</strong> m² <span class="fact-source">· <span id="areaSourceLabel">OSM footprint estimate</span></span></p>
+        <p class="selected-state" id="selectedState" data-state="new"><span class="state-dot" aria-hidden="true"></span><span id="selectedStateText">Not saved yet</span></p>
+        <div class="manual-name" id="manualNameWrap" hidden>
+          <label for="manualName">Roof name</label>
+          <input type="text" id="manualName" maxlength="80" autocomplete="off" placeholder="e.g. North block">
+        </div>
+        <label class="roof-picker" for="roofSelect">Choose a mapped roof
+          <select id="roofSelect"></select>
+        </label>
+      </section>
+
+      <section class="inputs-card" aria-labelledby="inputsHeading">
+        <div class="section-head">
+          <div>
+            <p class="section-label">One storm, two tanks</p>
+            <h2 id="inputsHeading">Rain and storage</h2>
+          </div>
+          <span class="chip chip-quiet" id="sharedRainChip">Shared storm</span>
+        </div>
+        <form id="plannerForm" novalidate>
+          <div class="field field-wide">
+            <label for="rainfall">Storm rainfall</label>
+            <div class="input-row">
+              <input type="number" id="rainfall" name="rainfall" inputmode="decimal" min="0" step="1" value="30" aria-describedby="rainfallHelp rainfallError">
+              <span class="unit">mm</span>
+            </div>
+            <p class="help" id="rainfallHelp">Depth for one event; shared by every saved roof.</p>
+            <p class="field-error" id="rainfallError" hidden></p>
+          </div>
+
+          <details class="roof-details" id="roofDetails">
+            <summary>Roof area and runoff coefficient</summary>
+            <div class="field-grid">
+              <div class="field">
+                <label for="area">Roof area</label>
+                <div class="input-row">
+                  <input type="number" id="area" name="area" inputmode="decimal" min="0" step="0.01" aria-describedby="areaHelp areaError">
+                  <span class="unit">m²</span>
+                </div>
+                <p class="help" id="areaHelp">Mapped footprint estimate; replace with a measured area if you have one.</p>
+                <p class="field-error" id="areaError" hidden></p>
+              </div>
+              <div class="field">
+                <label for="coefficient">Runoff coefficient</label>
+                <div class="input-row">
+                  <input type="number" id="coefficient" name="coefficient" inputmode="decimal" min="0" max="1" step="0.01" value="0.8" aria-describedby="coefficientHelp coefficientError">
+                  <span class="unit">0–1</span>
+                </div>
+                <p class="help" id="coefficientHelp">Share of rain that becomes roof runoff.</p>
+                <p class="field-error" id="coefficientError" hidden></p>
+              </div>
+            </div>
+          </details>
+
+          <fieldset class="scenario-fieldset">
+            <legend>Two tank scenarios</legend>
+            <div class="field-grid">
+              <div class="field">
+                <label for="capacityA">Scenario A tank</label>
+                <div class="input-row">
+                  <input type="number" id="capacityA" name="capacityA" inputmode="decimal" min="0" step="50" value="3000" aria-describedby="capacityAError">
+                  <span class="unit">L</span>
+                </div>
+                <p class="field-error" id="capacityAError" hidden></p>
+              </div>
+              <div class="field">
+                <label for="capacityB">Scenario B tank</label>
+                <div class="input-row">
+                  <input type="number" id="capacityB" name="capacityB" inputmode="decimal" min="0" step="50" value="6000" aria-describedby="capacityBError">
+                  <span class="unit">L</span>
+                </div>
+                <p class="field-error" id="capacityBError" hidden></p>
+              </div>
+            </div>
+            <div class="field field-wide">
+              <label for="initial">Water already stored</label>
+              <div class="input-row">
+                <input type="number" id="initial" name="initial" inputmode="decimal" min="0" step="50" value="0" aria-describedby="initialHelp initialError">
+                <span class="unit">L</span>
+              </div>
+              <p class="help" id="initialHelp">Must fit in both tanks.</p>
+              <p class="field-error" id="initialError" hidden></p>
+            </div>
+          </fieldset>
+        </form>
+      </section>
+
+      <div class="save-controls">
+        <div class="actions">
+          <button type="button" class="button button-primary" id="saveButton">Add to comparison</button>
+          <button type="button" class="button button-secondary" id="manualButton">New measured roof</button>
+        </div>
+        <p class="help" id="saveHelp">Up to six unique roofs. Your work is kept in this tab until you clear it.</p>
+        <p class="status" id="status" role="status" aria-live="polite"></p>
+        <p class="field-error" id="storageNote" hidden></p>
+      </div>
+    </aside>
+
+    <section class="saved-cta" aria-labelledby="savedCtaHeading">
+      <div>
+        <p class="section-label">Saved plans</p>
+        <h2 id="savedCtaHeading">Review the roofs you kept.</h2>
+        <p class="subhead">Compare them, export CSV or a portable plan, print, and reopen any row here.</p>
+      </div>
+      <a class="button button-secondary" href="../plans/">Open saved plans</a>
+    </section>
+
+    <section class="list-card" aria-labelledby="listHeading">
+      <details>
+        <summary id="listHeading"><span>Browse all pilot roofs</span><span class="details-hint" id="roofCount">Loading…</span></summary>
+        <div class="card-head">
+          <div>
+            <p class="subhead">Generic labels, not surveyed sites. Use the map or this searchable list.</p>
+          </div>
+          <label class="filter-label" for="roofFilter">Filter
+            <input type="search" id="roofFilter" placeholder="Roof 146 or 906199099" autocomplete="off">
+          </label>
+        </div>
+        <div class="roof-list-wrap">
+          <ul class="roof-list" id="roofList" aria-label="Mapped roofs in the pilot area"></ul>
+          <p class="empty-note" id="roofListNote" hidden></p>
+        </div>
+      </details>
+    </section>
+
+    <section class="method-card" id="method" aria-labelledby="methodHeading">
+      <details>
+        <summary><span id="methodHeading">How the estimate works</span></summary>
+        <div class="method-body">
+          <p>For one event: <code>generated = area × rainfall × runoff coefficient</code>; <code>retained = min(generated, free tank space)</code>; <code>overflow = generated − retained</code>. The coefficient covers collection losses. Storage is instantly available; water use, infiltration and drain routing are not modelled.</p>
+          <p>Areas are mapped footprint estimates unless you enter a measured area. Generic labels do not establish ownership, downpipes or installation suitability. Roof overflow is not a street flood prediction. <a href="https://github.com/SuhanVerse/spongektm/blob/main/docs/method.md">Full method</a>.</p>
+        </div>
+      </details>
+    </section>
+
+    <section class="data-card" id="data-notes" aria-labelledby="dataHeading">
+      <details>
+        <summary><span id="dataHeading">Data and limits</span></summary>
+        <div class="method-body">
+          <p id="dataNote">Maitidevi footprints come from a local OpenStreetMap extract (snapshot 24 Nov 2026), © OpenStreetMap contributors, ODbL 1.0. The online basemap is optional; the calculator and local footprints work without it. <a href="https://github.com/SuhanVerse/spongektm/blob/main/docs/data.md">Data notes</a>.</p>
+          <p>This is an experimental planning aid, not an engineering design or an official municipal tool. <span class="release-line" id="releaseLine"></span></p>
+        </div>
+      </details>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="site-footer__inner">
+      <p class="footer-brand">SpongeKTM</p>
+      <p>Work is kept in this tab. <a href="../plans/">Saved plans</a> can keep it on this device and export a portable file.</p>
+      <p class="footer-note">© OpenStreetMap contributors · ODbL 1.0</p>
+    </div>
+  </footer>
+</body>
+</html>

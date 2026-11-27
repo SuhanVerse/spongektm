@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SpongeKTM — Rainwater storage planning</title>
+  <meta name="description" content="Compare how much rainwater two tank sizes keep from one roof under one storm. A free experimental planner for Kathmandu.">
+  <meta name="color-scheme" content="light">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23F2EDE1'/%3E%3Cpath d='M16 5c5 7 8 10 8 14a8 8 0 0 1-16 0c0-4 3-7 8-14z' fill='%23A8452A'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="./styles.css">
+  <script type="module" src="./src/home.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to the content</a>
+
+  <header class="site-header">
+    <div class="site-header__inner">
+      <a class="brand" href="./" aria-label="SpongeKTM home">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 36 36" focusable="false">
+            <path class="mark-roof" d="M4 17 18 5l14 12" />
+            <path class="mark-wall" d="M8 16v13h20V16" />
+            <path class="mark-drop" d="M23 20c2.8 4.2 4 5.7 4 8a4 4 0 0 1-8 0c0-2.3 1.2-3.8 4-8z" />
+            <path class="mark-level" d="M8 29h20" />
+          </svg>
+        </span>
+        <span class="wordmark">SpongeKTM</span>
+      </a>
+      <nav class="site-nav" aria-label="Primary">
+        <a href="./" aria-current="page">Home</a>
+        <a href="./planner/">Planner</a>
+        <a href="./plans/">Saved plans <span class="nav-count" id="navSavedCount" hidden></span></a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="home-hero" aria-labelledby="home-title">
+      <div class="home-copy">
+        <p class="kicker">Rainwater planning · Kathmandu</p>
+        <h1 id="home-title">See what your roof can keep.</h1>
+        <p class="home-dek">Choose a mapped roof or enter a measured area, set one storm, and compare two tank sizes. The result is a simple water balance, not a forecast.</p>
+        <div class="home-actions">
+          <a class="button button-primary" href="./planner/">Open the planner</a>
+          <a class="home-link" href="./plans/">Review saved plans<span aria-hidden="true"> →</span></a>
+        </div>
+        <p class="home-note">Free, local and account-free. Work stays in your browser.</p>
+      </div>
+
+      <figure class="home-figure">
+        <svg class="home-schematic" viewBox="0 0 420 320" role="img" aria-labelledby="schematic-title schematic-desc" focusable="false">
+          <title id="schematic-title">Roof rain reaching a storage tank</title>
+          <desc id="schematic-desc">A schematic roof sheds rain through a downpipe into a tank; stored water stays and excess overflows away.</desc>
+          <g class="schematic-roof">
+            <path d="M36 104 176 36l140 68" />
+            <path d="M60 104v112h232V104" />
+            <path d="M92 216v-64h56v64" />
+            <path d="M160 152h64v64h-64z" />
+            <path d="M196 216v-42h12v42" />
+          </g>
+          <g class="schematic-rain">
+            <path d="M138 14v16M166 8v16M194 18v16M222 8v16" />
+          </g>
+          <g class="schematic-flow">
+            <path d="M292 120h20v-24h36" />
+            <path d="M348 92v84" />
+            <path d="M360 168 348 184l-12-16" />
+          </g>
+          <g class="schematic-tank">
+            <rect x="304" y="196" width="92" height="92" rx="2" />
+            <path d="M304 246h92" />
+            <path class="schematic-water" d="M304 246h92v42h-92z" />
+            <path d="M304 218h92" class="schematic-level" />
+          </g>
+          <g class="schematic-labels">
+            <text x="36" y="276">roof runoff</text>
+            <text x="304" y="308">stored water</text>
+            <text x="352" y="150">downpipe</text>
+          </g>
+        </svg>
+        <figcaption>Rain runs from the roof into a tank; once it is full, the rest overflows. The planner compares two tank sizes on the same roof.</figcaption>
+      </figure>
+    </section>
+
+    <section class="home-steps" aria-label="How the planner works">
+      <article>
+        <p class="step-number">01</p>
+        <h2>Choose a roof</h2>
+        <p>Pick a mapped Maitidevi footprint or enter a measured area from anywhere.</p>
+      </article>
+      <article>
+        <p class="step-number">02</p>
+        <h2>Set one storm</h2>
+        <p>Enter rainfall depth and two tank capacities. The same storm applies to every saved roof.</p>
+      </article>
+      <article>
+        <p class="step-number">03</p>
+        <h2>Keep the useful ones</h2>
+        <p>Compare roofs, export CSV, print, or keep a portable plan file.</p>
+      </article>
+    </section>
+
+    <section class="home-limits" aria-labelledby="limits-title">
+      <div>
+        <p class="section-label">What this is</p>
+        <h2 id="limits-title">A planning estimate, stated plainly.</h2>
+      </div>
+      <div>
+        <p>Roof areas are OpenStreetMap footprint estimates unless you enter a measured area. Tank results are scenarios, not recommendations. Overflow is roof runoff, not street flooding; infiltration and site suitability are not assessed.</p>
+        <p class="home-links"><a href="https://github.com/SuhanVerse/spongektm/blob/main/docs/method.md">Method</a> <a href="https://github.com/SuhanVerse/spongektm/blob/main/docs/data.md">Data and attribution</a> <a href="https://github.com/SuhanVerse/spongektm/blob/main/docs/privacy.md">Privacy</a></p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="site-footer__inner">
+      <p class="footer-brand">SpongeKTM</p>
+      <p>Experimental rainwater planning for Kathmandu. <a href="https://github.com/SuhanVerse/spongektm/">Source and documentation</a>.</p>
+      <p class="footer-note">© OpenStreetMap contributors · ODbL 1.0</p>
+    </div>
+  </footer>
+</body>
+</html>
