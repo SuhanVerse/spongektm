@@ -2,7 +2,9 @@
 
 SpongeKTM is a free, account-free rainwater storage planner for Kathmandu. Choose a mapped roof in the Maitidevi pilot or enter a measured area, set one storm, and compare two tank sizes. It reports generated runoff, retained water and overflow for a single event.
 
-**Live site:** https://spongektm.suhankhadka.com.np/ (verified after DNS/HTTPS are live; see [GitHub Pages notes](docs/github-pages.md)).
+**Live site:** https://suhanverse.github.io/spongektm/ — verified 27 November 2026.
+
+**Custom domain:** `spongektm.suhankhadka.com.np` is configured in the project and Pages artifact, but its DNS record is still pending. Add the single CNAME described in [GitHub Pages notes](docs/github-pages.md#custom-domain), then enable the custom domain in Pages settings.
 
 ## What it does
 
