@@ -262,8 +262,9 @@ function clearAll() {
     return;
   }
   plan = defaultPlan();
+  $('plansPersist').checked = isPersistenceEnabled();
   render();
-  announce('Saved plan cleared. Only SpongeKTM’s own browser data was removed.', 'info');
+  announce('Saved plan cleared. On-device saving is off; only SpongeKTM’s own browser data was removed.', 'info');
 }
 
 function bind() {
